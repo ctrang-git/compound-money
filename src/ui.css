@@ -1,0 +1,450 @@
+/* Compound's shared look (ui-system PR 1), born as Money's (S2.5): a header bar,
+   a gradient hero card with weight-800 numbers, 11px uppercase labels coloured by
+   meaning, 22px cards. Dark only. The per-app colours (page, card, sheet, tile,
+   line, hero, accent, on-accent, hero value) come from lib/apps.ts appTheme(),
+   set inline next to .ui-theme; this block holds what every app shares. */
+
+.ui-theme {
+  --sidebar: rgba(22, 22, 24, 0.82);
+  --label: rgba(255, 255, 255, 0.88);
+  --label-2: rgba(235, 235, 245, 0.6);
+  --label-3: rgba(235, 235, 245, 0.3);
+  --separator: rgba(255, 255, 255, 0.09);
+  --fill: rgba(120, 120, 128, 0.24);
+  --fill-2: rgba(120, 120, 128, 0.36);
+  --red: #ff453a;
+  --orange: #ff9f0a;
+  --green: #30d158;
+  --indigo: #5e5ce6;
+  --teal: #40c8e0;
+  --purple: #bf5af2;
+  --pink: #ff375f;
+  --brown: #ac8e68;
+  --gray: #98989d;
+  --yellow: #ffd60a;
+  --blue: var(--accent);
+  --shadow-float: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+
+  --text: #e8ecf4;
+  --muted: #7d879a;
+  --good: #4ade9b;
+  --bad: #ff7a85;
+  --warn: #fbd38d;
+  --warn-bg: rgba(251, 191, 36, 0.12);
+  color-scheme: dark;
+}
+
+.ui-page { display: flex; flex: 1; min-width: 0; height: 100%; flex-direction: column; background: var(--window); color: var(--text); }
+.ui-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; }
+.ui-content { max-width: 520px; margin: 0 auto; padding: 0 16px 112px; }
+/* S3.6: the header's bottom padding is the whole gap under the month row (6 + 8 = 14pt), on every tab. */
+.ui-content > :first-child { margin-top: 0; }
+
+/* ── Header bar ── */
+/* Money only. Under the opaque status bar the inset is 0, so the max() gives 8px: the month text
+   sits ~19pt under the bar, as far as it sits above the first card. Under an older install's
+   see-through bar it starts at the safe area − 4px (even with the Dynamic Island, slightly blurred
+   by iOS). Solid all the way down: scrolled rows disappear at the header's bottom edge. */
+.ui-header { position: sticky; top: 0; z-index: 20; padding: max(calc(env(safe-area-inset-top) - 4px), 8px) 16px 8px; background: var(--window); }
+.ui-header-row { position: relative; display: flex; align-items: center; justify-content: space-between; max-width: 488px; height: 40px; margin: 0 auto; }
+.ui-header-title { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 14px; font-weight: 700; }
+.ui-header-action { display: flex; min-width: 28px; margin-left: auto; justify-content: flex-end; }
+.ui-top-action { font-size: 14px; font-weight: 700; color: var(--accent); }
+.ui-top-action:active { opacity: 0.6; }
+.ui-top-action:disabled { opacity: 0.45; }
+.ui-icon-btn { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 16px; color: rgba(232, 236, 244, 0.75); }
+.ui-icon-btn:active { opacity: 0.6; }
+
+.ui-switch { position: absolute; top: 50%; left: 50%; display: flex; align-items: center; gap: 2px; transform: translate(-50%, -50%); }
+.ui-switch button { width: 30px; height: 30px; border-radius: 15px; font-size: 20px; line-height: 1; color: rgba(232, 236, 244, 0.7); }
+.ui-switch button:disabled { color: rgba(232, 236, 244, 0.22); }
+.ui-switch span { min-width: 118px; text-align: center; font-size: 14px; font-weight: 700; }
+.ui-switch span.muted { color: var(--muted); opacity: 0.6; }
+
+/* ── Labels ── */
+.ui-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ui-section { margin-top: 22px; animation: ui-rise 0.32s ease-out both; }
+.ui-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 9px; }
+.ui-section-total { font-size: 15px; font-weight: 800; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; }
+.ui-group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 16px 10px; }
+.ui-group-head + .ui-row-btn, .ui-group-head + .ui-row { border-top: 1px solid var(--line); }
+.ui-group-head + .ui-note { margin: 0; padding: 0 16px 16px; }
+.ui-group-more { display: flex; width: 100%; align-items: center; justify-content: center; gap: 6px; padding: 14px 16px; border-top: 1px solid var(--line); border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; font-size: 15px; font-weight: 700; color: var(--accent); }
+.ui-group-more:active { background: var(--tile); }
+.ui-dot { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; }
+
+/* ── Hero card ── */
+.ui-hero { position: relative; overflow: hidden; margin-top: 6px; padding: 24px 22px 20px; border-radius: 28px; background: var(--hero); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35); animation: ui-rise 0.36s ease-out both; }
+.ui-hero::before { content: ''; position: absolute; top: -50px; left: 35%; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 70%); pointer-events: none; }
+.ui-hero > * { position: relative; }
+.ui-hero > .ui-hide-toggle { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: rgba(255, 255, 255, 0.55); }
+.ui-hide-toggle:active { background: rgba(255, 255, 255, 0.08); }
+.ui-hero .ui-eyebrow { color: rgba(255, 255, 255, 0.55); }
+.ui-hero-value { margin-top: 6px; font-size: 48px; font-weight: 800; line-height: 1; letter-spacing: -1.5px; color: var(--hero-value); font-variant-numeric: tabular-nums; }
+.ui-hero-value.ui-over { color: var(--bad); }
+.ui-hero-sub { margin-top: 8px; font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.5); font-variant-numeric: tabular-nums; }
+.ui-hero-sub.up { color: var(--good); }
+.ui-hero-sub.down { color: var(--bad); }
+.ui-hero.muted .ui-hero-value { color: rgba(255, 255, 255, 0.25); }
+.ui-hero-tiles { display: flex; gap: 8px; margin-top: 16px; }
+.ui-hero-tile { flex: 1; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; background: rgba(255, 255, 255, 0.08); }
+.ui-hero-tile p { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.ui-hero-tile b { display: block; margin-top: 2px; font-size: 16px; font-weight: 800; letter-spacing: -0.3px; color: #fff; font-variant-numeric: tabular-nums; }
+
+/* ── Cards and rows ── */
+.ui-card { border-radius: 22px; background: var(--card); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); }
+.ui-card-pad { padding: 16px 18px; }
+.ui-chart { display: block; width: 100%; height: 72px; margin-top: 10px; overflow: visible; }
+.ui-row { display: flex; align-items: center; gap: 12px; padding: 13px 16px; }
+.ui-row + .ui-row { border-top: 1px solid var(--line); }
+.ui-tile { display: flex; flex-shrink: 0; align-items: center; justify-content: center; background: var(--tile); color: var(--text); font-weight: 700; line-height: 1; }
+.ui-row-main { flex: 1; min-width: 0; }
+.ui-row-name { overflow: hidden; font-size: 15px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.ui-row-mask { font-weight: 500; color: var(--muted); }
+.ui-row-sub { overflow: hidden; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.ui-row-amount { flex-shrink: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; }
+.ui-row-btn { display: flex; width: 100%; align-items: center; gap: 12px; padding: 13px 16px; text-align: left; }
+.ui-row-btn + .ui-row-btn, .ui-row + .ui-row-btn, .ui-row-btn + .ui-row { border-top: 1px solid var(--line); }
+.ui-row-btn:active { background: var(--tile); }
+.ui-card > .ui-row-btn:first-child { border-top-left-radius: 22px; border-top-right-radius: 22px; }
+.ui-card > .ui-row-btn:last-child { border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; }
+
+/* Category card (Next Dollar's Dashboard card). */
+.ui-cats { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.ui-cat { display: flex; width: 100%; flex-direction: column; gap: 14px; padding: 18px 18px 16px; border-radius: 22px; background: var(--card); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); text-align: left; animation: ui-rise 0.32s ease-out both; }
+.ui-cat.untracked { gap: 0; }
+.ui-cat.empty { opacity: 0.5; box-shadow: none; }
+.ui-cat:active { transform: scale(0.99); }
+.ui-cat-top { display: flex; align-items: center; gap: 14px; }
+.ui-cat-amount { flex-shrink: 0; text-align: right; }
+.ui-cat-amount b { display: block; font-size: 18px; font-weight: 800; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+.ui-cat-amount small { display: block; margin-top: 2px; font-size: 10px; font-weight: 700; color: var(--muted); }
+.ui-cat-amount .ui-over { color: var(--bad); }
+
+.ui-bar { height: 8px; overflow: hidden; border-radius: 8px; background: var(--tile); }
+.ui-bar > div { height: 100%; border-radius: 8px; transition: width 0.4s ease; }
+
+/* ── Notices ── */
+.ui-notice { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 13px 16px; border-radius: 18px; background: var(--warn-bg); color: var(--warn); font-size: 13.5px; font-weight: 600; }
+.ui-notice button { flex-shrink: 0; font-weight: 700; color: var(--accent); }
+.ui-note { margin-top: 14px; padding: 0 4px; font-size: 13px; color: var(--muted); }
+.ui-review { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; padding: 13px 16px; border-radius: 18px; background: var(--warn-bg); color: var(--warn); text-align: left; font-size: 14px; font-weight: 700; }
+.ui-review b { display: flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; background: var(--warn); color: var(--window); font-size: 12.5px; }
+
+.ui-primary { width: 100%; height: 50px; margin-top: 22px; border-radius: 18px; background: var(--card); color: var(--accent); font-size: 15px; font-weight: 700; transition: transform 0.12s ease; }
+.ui-primary.gold { background: var(--hero-value); color: var(--window); }
+.ui-primary:active { transform: scale(0.985); }
+.ui-primary:disabled { opacity: 0.5; }
+
+/* ── Segments, filter chips, the drill-down summary ── */
+.ui-seg { display: flex; margin-top: 14px; padding: 3px; border-radius: 14px; background: var(--card); }
+.ui-seg button { flex: 1; height: 34px; border-radius: 11px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.ui-seg button.on { background: var(--tile); color: var(--text); }
+
+.ui-filter { display: flex; gap: 8px; margin: 14px -16px 0; padding: 0 16px 2px; overflow-x: auto; scrollbar-width: none; }
+.ui-filter::-webkit-scrollbar { display: none; }
+.ui-fchip { display: flex; flex-shrink: 0; align-items: center; gap: 5px; height: 32px; padding: 0 14px; border-radius: 16px; background: var(--card); color: var(--text); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.ui-fchip span { font-size: 14px; }
+.ui-fchip.on { background: var(--hero-value); color: var(--window); }
+.ui-entries { display: flex; align-items: center; justify-content: space-between; padding: 12px 4px 0; }
+.ui-entries p { font-size: 12px; font-weight: 500; color: var(--muted); }
+.ui-entries b { font-size: 14px; font-weight: 800; color: var(--hero-value); font-variant-numeric: tabular-nums; }
+.ui-date-head { padding: 16px 4px 7px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* ── Sheets and forms ── */
+.ui-theme .ui-sheet-panel { --sheet-bg: var(--sheet); --sheet-radius: 28px; --sheet-fg: var(--text); }
+.ui-theme .ui-sheet-panel .bg-window { background: var(--sheet); }
+.ui-sheet { padding: 4px 18px 22px; color: var(--text); overflow-x: hidden; }
+.ui-sheet-value { margin-top: 6px; font-size: 34px; font-weight: 800; letter-spacing: -1px; color: var(--hero-value); font-variant-numeric: tabular-nums; }
+.ui-sheet-name { margin-top: 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+.ui-input { width: 100%; height: 44px; padding: 0 14px; border-radius: 14px; background: var(--tile); color: var(--text); font-size: 15px; outline: none; }
+/* iOS Safari gives a native date field a fixed minimum width, so two side by side overflowed the sheet and ran into each other. */
+.ui-input[type='date'] { display: block; min-width: 0; -webkit-appearance: none; appearance: none; line-height: 44px; text-align: left; }
+.ui-input[type='date']::-webkit-date-and-time-value { text-align: left; }
+.ui-input:focus { box-shadow: 0 0 0 2px rgba(239, 217, 160, 0.45); }
+.ui-input-sm { width: 96px; height: 36px; padding: 0 10px; border-radius: 11px; background: var(--tile); color: var(--text); font-size: 14px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; outline: none; }
+.ui-label { display: block; margin: 18px 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ui-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ui-chip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 18px; background: var(--tile); font-size: 14px; font-weight: 600; color: var(--text); }
+.ui-chip.on { background: var(--hero-value); color: var(--window); }
+.ui-swatch { width: 26px; height: 26px; flex-shrink: 0; border-radius: 13px; }
+.ui-swatch.on { box-shadow: 0 0 0 2px var(--window), 0 0 0 4px var(--text); }
+.ui-icons { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.ui-icons button { display: flex; aspect-ratio: 1; align-items: center; justify-content: center; border-radius: 12px; background: var(--tile); font-size: 20px; }
+.ui-icons button.on { box-shadow: 0 0 0 2px var(--hero-value); }
+.ui-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 8px; background: var(--tile); font-size: 10.5px; font-weight: 700; color: var(--muted); vertical-align: 1px; }
+.ui-tag.good { background: rgba(74, 222, 155, 0.14); color: var(--good); }
+.ui-link { font-size: 14px; font-weight: 700; color: var(--accent); }
+.ui-over { color: var(--bad); }
+.ui-good { color: var(--good); }
+.ui-muted { color: var(--muted); }
+.ui-danger { color: var(--bad); }
+
+@keyframes ui-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ui-hero, .ui-section, .ui-cat { animation: none; } }
+
+/* ── Summary segment (S2.5 PR 2) ── */
+.ui-warn { color: var(--warn); }
+.ui-sum-big { font-size: 26px; font-weight: 800; letter-spacing: -0.6px; color: var(--hero-value); font-variant-numeric: tabular-nums; }
+.ui-pace { display: block; width: 100%; height: 130px; margin-top: 12px; overflow: visible; }
+.ui-axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 10px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ui-stats { display: flex; gap: 8px; }
+.ui-stat { flex: 1; min-width: 0; padding: 14px 12px; border-radius: 18px; background: var(--card); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); text-align: left; }
+.ui-stat p { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.ui-stat b { display: block; margin-top: 4px; overflow: hidden; font-size: 18px; font-weight: 800; letter-spacing: -0.5px; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ui-stat b.gold { color: var(--hero-value); }
+button.ui-stat:active { transform: scale(0.98); }
+.ui-stat-note { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.ui-bars { display: block; width: 100%; height: 130px; overflow: visible; }
+.ui-bar-labels { display: flex; margin-top: 8px; }
+.ui-bar-labels > div { flex: 1; min-width: 0; text-align: center; }
+.ui-bar-labels span { display: block; font-size: 10px; font-weight: 700; color: var(--muted); }
+.ui-bar-labels b { display: block; margin-top: 2px; font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ui-bar-labels .on span { color: var(--hero-value); }
+.ui-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 11px; font-weight: 600; color: var(--muted); }
+.ui-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
+.ui-movers-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 14px 16px 10px; }
+.ui-mini-seg { display: flex; flex-shrink: 0; padding: 2px; border-radius: 10px; background: var(--tile); }
+.ui-mini-seg button { height: 26px; padding: 0 9px; border-radius: 8px; font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.ui-mini-seg button.on { background: var(--card); color: var(--text); }
+.ui-card > .ui-movers-head + .ui-row-btn { border-top: 1px solid var(--line); }
+
+/* ── History chart and Investments (S3) ── */
+.ui-hist { display: flex; gap: 8px; margin-top: 12px; }
+.ui-hist-plot { position: relative; flex: 1; min-width: 0; touch-action: pan-y; cursor: crosshair; }
+.ui-hist-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ui-hist-dot { position: absolute; width: 11px; height: 11px; border: 2px solid var(--card); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.ui-hist-tip { position: absolute; top: -8px; display: flex; flex-direction: column; align-items: center; padding: 4px 9px; border-radius: 10px; background: var(--tile); font-size: 10px; font-weight: 600; color: var(--muted); transform: translate(-50%, -100%); white-space: nowrap; pointer-events: none; }
+.ui-hist-tip b { font-size: 13px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.ui-hist-edge { display: flex; width: 54px; flex-shrink: 0; flex-direction: column; justify-content: space-between; text-align: right; font-size: 10px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ui-hero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ui-hero-chip { padding: 4px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); font-size: 12px; font-weight: 700; color: rgba(255, 255, 255, 0.75); font-variant-numeric: tabular-nums; }
+.ui-hero-chip.up { color: var(--good); }
+.ui-ret { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ui-ret.up { color: var(--good); }
+.ui-ret.down, .ui-ret.none { color: var(--muted); }
+.ui-row-right { flex-shrink: 0; text-align: right; }
+.ui-row-right .ui-ret { display: block; margin-top: 2px; }
+.ui-acct-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 16px 16px 12px; border-bottom: 1px solid var(--line); }
+.ui-acct-head + .ui-row-btn, .ui-acct-head + .ui-row { border-top: none; }
+.ui-alloc { display: flex; height: 14px; overflow: hidden; border-radius: 7px; background: var(--tile); }
+.ui-alloc > div { height: 100%; }
+.ui-alloc > div + div { border-left: 2px solid var(--card); }
+.ui-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.ui-fact { padding: 11px 12px; border-radius: 14px; background: var(--tile); }
+.ui-fact p { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.ui-fact b { display: block; margin-top: 3px; font-size: 15px; font-weight: 800; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; }
+.ui-fact small { display: block; margin-top: 1px; font-size: 11px; font-weight: 500; color: var(--muted); }
+
+/* ── S3.6: sheet close and pinned footers ── */
+.ui-sheet-x { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 15px; background: var(--card); color: var(--muted); font-size: 13px; font-weight: 700; }
+.ui-sheet-footer { padding: 10px 18px calc(env(safe-area-inset-bottom) + 10px); background: var(--sheet-bg, var(--window)); border-top: 1px solid var(--separator); }
+.ui-sheet-footer .ui-primary { margin-top: 0; }
+.ui-btn-pair { display: flex; gap: 10px; }
+.ui-btn-pair .ui-primary { flex: 1; }
+.ui-day-head { display: flex; align-items: baseline; justify-content: space-between; padding-right: 4px; }
+.ui-check { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 11px; border: 1.5px solid var(--muted); color: var(--window); font-size: 12px; font-weight: 800; }
+.ui-check.on { border-color: var(--hero-value); background: var(--hero-value); }
+.ui-confirm { margin-top: 20px; padding: 14px 16px; border-radius: 18px; background: var(--card); border: 1px solid rgba(255, 107, 107, 0.35); }
+.ui-confirm-btn { flex: 1; height: 44px; border-radius: 14px; background: var(--tile); color: var(--text); font-size: 15px; font-weight: 700; }
+.ui-confirm-btn.danger { background: var(--bad); color: #fff; }
+.ui-confirm-btn.gold { background: var(--hero-value); color: var(--window); }
+.ui-bank-logo { overflow: hidden; background: #fff; }
+.ui-bank-logo img { width: 100%; height: 100%; object-fit: contain; }
+/* A logo drawn to its edge (Target) is drawn at 76% so the rounded tile doesn't clip it. Not padding: a
+   percentage padding is a share of the row's width, which blew the tile up and squeezed the logo out. */
+.ui-bank-logo.inset img { width: 76%; height: 76%; }
+
+/* iOS zooms into any field under 16px when it gets focus, and Money's .ui-input (15px) and .ui-input-sm (14px)
+   beat the app-wide 16px guard in index.css. Every Money field, on screens and in sheets, is 16px on the phone. */
+@media (max-width: 767px) {
+  .ui-input, .ui-input-sm,
+  .ui-theme input, .ui-theme textarea, .ui-theme select,
+  .ui-sheet-panel input, .ui-sheet-panel textarea, .ui-sheet-panel select { font-size: 16px; }
+}
+
+/* ══ Desktop (≥768px) ═══════════════════════════════════════════════════════
+   The same language at window scale (desktop overhaul, 12/2026): an app rail,
+   one bar per app (its tabs, the screen's actions, search), and pages laid out
+   on a 12-column grid of cards instead of one phone-width column. Every app
+   wears its own tinted dark, as on the phone; components/desktop holds the
+   React side (DesktopShell, DeskPage, Card, Stat …). dk- classes are desktop
+   only; ui- classes stay shared. */
+
+.dk-shell { display: flex; height: 100%; overflow: hidden; background: var(--window); color: var(--text); }
+.dk-main { display: flex; min-width: 0; flex: 1; flex-direction: column; }
+.dk-outlet { display: flex; min-width: 0; min-height: 0; flex: 1; }
+
+/* ── App rail ── */
+.dk-rail { position: relative; display: flex; width: 76px; flex-shrink: 0; flex-direction: column; align-items: center; gap: 2px; padding: 14px 0 12px; border-right: 1px solid var(--line); background: color-mix(in srgb, var(--window) 62%, #000); }
+.dk-rail-mark { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 12px; border-radius: 12px; }
+.dk-rail-app { position: relative; display: flex; width: 62px; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0 6px; border-radius: 14px; font-size: 10.5px; font-weight: 650; letter-spacing: 0.01em; color: var(--muted); }
+.dk-rail-ico { position: relative; display: grid; place-items: center; width: 38px; height: 34px; border-radius: 11px; transition: background 0.16s ease, color 0.16s ease; }
+.dk-rail-app:hover { color: var(--text); }
+.dk-rail-app:hover .dk-rail-ico { background: rgba(255, 255, 255, 0.06); color: var(--app); }
+.dk-rail-app.on { color: var(--text); }
+.dk-rail-app.on .dk-rail-ico { background: var(--accent-soft); color: var(--accent); }
+.dk-rail-app.on::before { content: ''; position: absolute; top: 12px; left: -7px; width: 3px; height: 24px; border-radius: 0 3px 3px 0; background: var(--accent); }
+.dk-rail-badge { position: absolute; top: -4px; right: -5px; display: grid; place-items: center; min-width: 16px; height: 16px; padding: 0 4px; border: 2px solid color-mix(in srgb, var(--window) 62%, #000); border-radius: 9px; background: var(--tile); color: var(--text); font-size: 9.5px; font-weight: 800; font-variant-numeric: tabular-nums; box-sizing: content-box; }
+.dk-rail-badge.hot { background: var(--red); color: #fff; }
+.dk-rail-badge.live { min-width: 8px; width: 8px; height: 8px; padding: 0; background: var(--accent); }
+.dk-rail-foot { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: auto; }
+.dk-rail-me { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--tile); font-size: 12px; font-weight: 800; color: var(--text); }
+.dk-rail-me:hover { background: var(--line); }
+.dk-pop { position: absolute; bottom: 10px; left: 70px; z-index: 40; width: 208px; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--sheet); box-shadow: var(--shadow-float); }
+.dk-pop p { padding: 8px 10px 6px; font-size: 12px; color: var(--muted); }
+.dk-pop button { display: flex; width: 100%; align-items: center; height: 32px; padding: 0 10px; border-radius: 9px; font-size: 13px; font-weight: 600; text-align: left; }
+.dk-pop button:hover { background: var(--tile); }
+
+/* ── App bar ── */
+.dk-bar { display: flex; height: 56px; flex-shrink: 0; align-items: center; gap: 16px; padding: 0 18px 0 24px; border-bottom: 1px solid var(--line); }
+.dk-bar-name { font-size: 16px; font-weight: 800; letter-spacing: -0.4px; }
+.dk-tabs { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--card); }
+.dk-tab { display: flex; height: 30px; align-items: center; padding: 0 14px; border-radius: 9px; font-size: 13px; font-weight: 650; color: var(--muted); white-space: nowrap; }
+.dk-tab:hover { color: var(--text); }
+.dk-tab.on { background: var(--tile); color: var(--text); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset; }
+.dk-bar-actions { display: flex; min-width: 0; align-items: center; gap: 8px; margin-left: auto; }
+.dk-bar-actions:empty { display: none; }
+.dk-bar-actions:empty + .dk-search { margin-left: auto; }
+.dk-search { display: flex; width: 190px; height: 32px; flex-shrink: 0; align-items: center; gap: 8px; padding: 0 10px; border-radius: 10px; background: var(--card); font-size: 13px; color: var(--muted); }
+.dk-search:hover { background: var(--tile); color: var(--text); }
+.dk-search kbd { margin-left: auto; font-family: inherit; font-size: 11px; font-weight: 600; opacity: 0.7; }
+.dk-live { display: flex; height: 32px; flex-shrink: 0; align-items: center; gap: 8px; padding: 0 12px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dk-stage { padding: 2px 6px; border-radius: 7px; background: rgba(255, 159, 10, 0.16); color: var(--orange); font-size: 9px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; }
+
+/* ── Pages ── */
+.dk-page { display: flex; min-width: 0; min-height: 0; flex: 1; flex-direction: column; background: var(--window); color: var(--text); }
+.dk-scroll { min-height: 0; flex: 1; overflow-x: hidden; overflow-y: auto; }
+.dk-wrap { max-width: 1520px; margin: 0 auto; padding: 22px 28px 72px; }
+.dk-wrap.narrow { max-width: 880px; }
+.dk-wrap.mid { max-width: 1160px; }
+.dk-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.dk-stack { display: flex; min-width: 0; flex-direction: column; gap: 16px; }
+.dk-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.dk-head h1 { font-size: 26px; font-weight: 800; line-height: 1.1; letter-spacing: -0.8px; }
+.dk-head-sub { margin-top: 5px; font-size: 13px; color: var(--muted); }
+.dk-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 12.5px; font-weight: 650; color: var(--accent); }
+.dk-back:hover { opacity: 0.8; }
+
+/* ── Cards ── */
+.dk-card { min-width: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
+.dk-card-head { display: flex; min-height: 22px; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px 0; }
+.dk-card-body { padding: 14px 18px 18px; }
+.dk-card-body.flush { padding: 8px 0 6px; }
+.dk-title { font-size: 15px; font-weight: 800; letter-spacing: -0.3px; }
+.dk-link { font-size: 12.5px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.dk-link:hover { opacity: 0.8; }
+.dk-muted { color: var(--muted); }
+.dk-empty { padding: 22px 18px; font-size: 13px; color: var(--muted); text-align: center; }
+
+.dk-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 12px; }
+.dk-stat { min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.dk-stat p { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.dk-stat b { display: block; margin-top: 5px; overflow: hidden; font-size: 22px; font-weight: 800; line-height: 1.1; letter-spacing: -0.6px; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dk-stat small { display: block; margin-top: 4px; font-size: 11.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dk-stat .up { color: var(--good); }
+.dk-stat .down { color: var(--bad); }
+.dk-stat.inset { border: 0; background: var(--tile); }
+
+/* ── Controls ── */
+.dk-btn { display: inline-flex; height: 32px; flex-shrink: 0; align-items: center; justify-content: center; gap: 6px; padding: 0 13px; border-radius: 10px; background: var(--tile); color: var(--text); font-size: 13px; font-weight: 650; white-space: nowrap; transition: filter 0.12s ease; }
+.dk-btn:hover { filter: brightness(1.18); }
+.dk-btn:disabled { opacity: 0.45; filter: none; }
+.dk-btn.primary { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.dk-btn.ghost { background: transparent; color: var(--accent); }
+.dk-btn.ghost:hover { background: var(--accent-soft); filter: none; }
+.dk-btn.danger { background: transparent; color: var(--bad); }
+.dk-btn.sm { height: 27px; padding: 0 10px; border-radius: 8px; font-size: 12px; }
+.dk-btn.lg { height: 40px; padding: 0 18px; border-radius: 12px; font-size: 14px; }
+.dk-btn.icon { width: 32px; padding: 0; }
+.dk-input { height: 34px; min-width: 0; padding: 0 12px; border-radius: 10px; background: var(--tile); color: var(--text); font-size: 13px; outline: none; }
+.dk-input::placeholder { color: var(--muted); }
+.dk-input:focus { box-shadow: 0 0 0 2px var(--accent-soft), 0 0 0 1px var(--accent) inset; }
+.dk-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--tile); }
+.dk-seg button { height: 26px; padding: 0 11px; border-radius: 8px; font-size: 12px; font-weight: 650; color: var(--muted); white-space: nowrap; }
+.dk-seg button:hover { color: var(--text); }
+.dk-seg button.on { background: var(--card); color: var(--text); }
+.dk-pill { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px; border-radius: 11px; background: var(--tile); font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dk-pill.accent { background: var(--accent-soft); color: var(--accent); }
+.dk-pill.good { background: rgba(74, 222, 155, 0.14); color: var(--good); }
+.dk-pill.bad { background: rgba(255, 122, 133, 0.14); color: var(--bad); }
+.dk-pill.warn { background: var(--warn-bg); color: var(--warn); }
+.dk-kbd { display: inline-grid; min-width: 18px; height: 18px; place-items: center; padding: 0 5px; border-radius: 5px; background: var(--tile); font-family: inherit; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+
+/* ── Tables ── */
+.dk-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.dk-table th { position: sticky; top: 0; z-index: 1; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--card); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-align: left; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.dk-table th.sort { cursor: pointer; user-select: none; }
+.dk-table th.sort:hover { color: var(--text); }
+.dk-table td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.dk-table tbody tr:last-child td { border-bottom: 0; }
+.dk-table tbody tr.click { cursor: pointer; }
+.dk-table tbody tr.click:hover, .dk-table tbody tr.on { background: color-mix(in srgb, var(--tile) 55%, transparent); }
+.dk-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.dk-table .strong { font-weight: 700; }
+.dk-table .first, .dk-table th:first-child, .dk-table td:first-child { padding-left: 18px; }
+.dk-table th:last-child, .dk-table td:last-child { padding-right: 18px; }
+
+/* ── Master and detail ── */
+.dk-split { display: flex; min-width: 0; min-height: 0; flex: 1; }
+.dk-pane { display: flex; min-width: 0; min-height: 0; flex-direction: column; overflow-y: auto; }
+.dk-pane.list { width: 340px; flex-shrink: 0; border-right: 1px solid var(--line); background: color-mix(in srgb, var(--window) 80%, #000); }
+.dk-pane.detail { flex: 1; }
+.dk-pane-head { position: sticky; top: 0; z-index: 2; padding: 14px 14px 10px; background: inherit; }
+.dk-items { display: flex; flex-direction: column; gap: 2px; padding: 0 8px 24px; }
+.dk-item { display: flex; width: 100%; min-width: 0; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; text-align: left; }
+.dk-item:hover { background: var(--card); }
+.dk-item.on { background: var(--accent-soft); }
+.dk-item-main { min-width: 0; flex: 1; }
+.dk-item-name { overflow: hidden; font-size: 13.5px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.dk-item-sub { overflow: hidden; margin-top: 1px; font-size: 12px; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dk-group-label { padding: 14px 10px 6px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* ── Dialogs: the phone's sheets, centred ── */
+.dk-dialog-back { position: fixed; inset: 0; z-index: 51; display: grid; place-items: center; padding: 24px; background: rgba(0, 0, 0, 0.55); }
+.dk-dialog { display: flex; width: 100%; max-width: 520px; max-height: min(86vh, 820px); flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--sheet-bg, var(--sheet, var(--window))); color: var(--sheet-fg, inherit); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55); }
+.dk-dialog.content { max-width: 420px; }
+.dk-dialog.fill { height: min(86vh, 760px); }
+.dk-dialog-head { flex-shrink: 0; padding-top: 6px; }
+.dk-dialog-body { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+.dk-dialog-body.fill { display: flex; flex-direction: column; overflow: hidden; }
+
+@media (min-width: 768px) {
+  /* Pointer feedback the phone gets from :active. */
+  .ui-row-btn:hover, .ui-group-more:hover { background: color-mix(in srgb, var(--tile) 55%, transparent); }
+  .ui-cat:hover { background: color-mix(in srgb, var(--card) 82%, var(--tile)); }
+  .ui-icon-btn:hover, .ui-switch button:not(:disabled):hover { background: var(--tile); }
+  button.ui-stat:hover { background: color-mix(in srgb, var(--card) 82%, var(--tile)); }
+  /* Quiet scrollbars on the dark base. */
+  .ui-theme * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent; }
+  /* Shared pieces at window scale: cards trade the phone's lift for a hairline. */
+  .ui-theme .ui-card, .ui-theme .ui-cat, .ui-theme .ui-stat { box-shadow: none; border: 1px solid var(--line); }
+  .ui-theme .ui-hero { margin-top: 0; box-shadow: none; border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--line)); }
+  .ui-theme .ui-sheet { padding-bottom: 20px; }
+  .ui-switch { position: static; transform: none; }
+}
+
+/* ── Brain → Today: a glance into each app, in that app's own colours ── */
+.dk-glance { position: relative; display: flex; min-width: 0; flex-direction: column; justify-content: flex-start; overflow: hidden; padding: 18px 20px 16px; border: 1px solid color-mix(in srgb, var(--g) 18%, transparent); border-radius: 22px; text-align: left; transition: border-color 0.16s ease, transform 0.16s ease; }
+.dk-glance::before { content: ''; position: absolute; top: -70px; right: -30px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--g) 24%, transparent) 0%, transparent 70%); pointer-events: none; }
+.dk-glance > * { position: relative; }
+.dk-glance:hover { border-color: color-mix(in srgb, var(--g) 55%, transparent); transform: translateY(-1px); }
+.dk-glance-label { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.dk-glance-label span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: color-mix(in srgb, var(--g) 22%, transparent); color: var(--g); }
+.dk-glance-value { margin-top: 12px; font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -1.4px; color: var(--g-value); font-variant-numeric: tabular-nums; }
+.dk-glance-value.muted { color: rgba(255, 255, 255, 0.3); }
+.dk-glance-sub { min-height: 18px; margin-top: 7px; font-size: 12.5px; font-weight: 500; color: rgba(255, 255, 255, 0.55); font-variant-numeric: tabular-nums; }
+
+/* A task's detail, over a page that isn't Tasks. */
+.dk-drawer { position: fixed; top: 68px; right: 12px; bottom: 12px; z-index: 30; width: 372px; overflow-y: auto; padding: 22px 20px 40px; border: 1px solid var(--line); border-radius: 20px; background: var(--sheet); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5); }
+
+/* ── Pop-up menu (desktop/ui.tsx Menu) ── */
+.dk-menu { position: relative; display: inline-flex; }
+.dk-menu-list { position: absolute; top: calc(100% + 6px); z-index: 40; min-width: 184px; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--sheet); box-shadow: var(--shadow-float); }
+.dk-menu-list.right { right: 0; }
+.dk-menu-list.left { left: 0; }
+.dk-menu-list button { display: flex; width: 100%; height: 32px; align-items: center; gap: 8px; padding: 0 10px; border-radius: 9px; font-size: 13px; font-weight: 600; text-align: left; white-space: nowrap; color: var(--text); }
+.dk-menu-list button:hover { background: var(--tile); }
+.dk-menu-list button:disabled { opacity: 0.4; }
+.dk-menu-list button.danger { color: var(--bad); }
+.dk-menu-list button.accent { color: var(--accent); }

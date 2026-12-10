@@ -1,0 +1,8 @@
+node_modules
+dist
+.vercel
+.data
+.env
+.env.*
+!.env.example
+*.tsbuildinfo

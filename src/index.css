@@ -1,0 +1,401 @@
+@import 'tailwindcss';
+
+/* Apple system palette (macOS light / dark values). Components use the
+   semantic names below, never raw hex. */
+:root {
+  --window: #ffffff;
+  --sidebar: rgba(236, 236, 238, 0.78);
+  --list: #ffffff;
+  --grouped: #f2f2f7;
+  --label: rgba(0, 0, 0, 0.88);
+  --label-2: rgba(60, 60, 67, 0.64);
+  --label-3: rgba(60, 60, 67, 0.36);
+  --separator: rgba(0, 0, 0, 0.09);
+  --fill: rgba(120, 120, 128, 0.12);
+  --fill-2: rgba(120, 120, 128, 0.2);
+  --accent: #007aff;
+  --accent-soft: rgba(0, 122, 255, 0.12);
+  --on-accent: #ffffff;
+  --red: #ff3b30;
+  --orange: #ff9500;
+  --green: #34c759;
+  --indigo: #5856d6;
+  --teal: #30b0c7;
+  --purple: #af52de;
+  --pink: #ff2d55;
+  --brown: #a2845e;
+  --gray: #8e8e93;
+  --yellow: #ffcc00;
+  --blue: var(--accent);
+  --shadow-float: 0 12px 40px rgba(0, 0, 0, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --window: #1e1e1e;
+    --sidebar: rgba(40, 40, 42, 0.8);
+    --list: #232325;
+    --grouped: #161617;
+    --label: rgba(255, 255, 255, 0.88);
+    --label-2: rgba(235, 235, 245, 0.6);
+    --label-3: rgba(235, 235, 245, 0.3);
+    --separator: rgba(255, 255, 255, 0.09);
+    --fill: rgba(120, 120, 128, 0.24);
+    --fill-2: rgba(120, 120, 128, 0.36);
+    --accent: #0a84ff;
+    --accent-soft: rgba(10, 132, 255, 0.2);
+    --red: #ff453a;
+    --orange: #ff9f0a;
+    --green: #30d158;
+    --indigo: #5e5ce6;
+    --teal: #40c8e0;
+    --purple: #bf5af2;
+    --pink: #ff375f;
+    --brown: #ac8e68;
+    --gray: #98989d;
+    --yellow: #ffd60a;
+    --shadow-float: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --color-window: var(--window);
+  --color-sidebar: var(--sidebar);
+  --color-list: var(--list);
+  --color-grouped: var(--grouped);
+  --color-label: var(--label);
+  --color-label-2: var(--label-2);
+  --color-label-3: var(--label-3);
+  --color-separator: var(--separator);
+  --color-fill: var(--fill);
+  --color-fill-2: var(--fill-2);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-red: var(--red);
+  --color-orange: var(--orange);
+  --color-green: var(--green);
+  --color-indigo: var(--indigo);
+  --color-teal: var(--teal);
+  --color-yellow: var(--yellow);
+  --shadow-float: var(--shadow-float);
+  --radius-apple: 10px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--grouped);
+  color: var(--label);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A sidebar backdrop that reads as macOS vibrancy on top of the window tint. */
+.vibrancy {
+  background:
+    linear-gradient(var(--sidebar), var(--sidebar)),
+    radial-gradient(120% 60% at 0% 0%, rgba(0, 122, 255, 0.06), transparent 60%);
+  backdrop-filter: saturate(180%) blur(30px);
+  -webkit-backdrop-filter: saturate(180%) blur(30px);
+}
+
+.hairline-b {
+  box-shadow: inset 0 -0.5px 0 var(--separator);
+}
+.hairline-r {
+  box-shadow: inset -0.5px 0 0 var(--separator);
+}
+.hairline-l {
+  box-shadow: inset 0.5px 0 0 var(--separator);
+}
+
+/* Document reading type: 15px body, generous leading, Apple-ish headings. */
+.doc-prose {
+  --tw-prose-body: var(--label);
+  --tw-prose-headings: var(--label);
+  --tw-prose-bold: var(--label);
+  --tw-prose-links: var(--accent);
+  --tw-prose-quotes: var(--label-2);
+  --tw-prose-quote-borders: var(--fill-2);
+  --tw-prose-counters: var(--label-2);
+  --tw-prose-bullets: var(--label-3);
+  --tw-prose-hr: var(--separator);
+  --tw-prose-code: var(--label);
+  --tw-prose-th-borders: var(--separator);
+  --tw-prose-td-borders: var(--separator);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.doc-prose a {
+  text-decoration: none;
+  font-weight: 450;
+}
+.doc-prose a:hover {
+  text-decoration: underline;
+}
+.doc-prose a.wikilink-broken {
+  color: var(--label-3);
+  cursor: not-allowed;
+  text-decoration: underline dotted;
+}
+.doc-prose .wikilink-embed {
+  font-style: normal;
+  background: var(--fill);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 0.9em;
+  color: var(--label-2);
+}
+.doc-prose del {
+  color: var(--label-3);
+}
+.doc-prose :where(code):not(:where(pre *)) {
+  background: var(--fill);
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-weight: 450;
+}
+.doc-prose :where(code):not(:where(pre *))::before,
+.doc-prose :where(code):not(:where(pre *))::after {
+  content: none;
+}
+.doc-prose pre {
+  background: var(--grouped);
+  color: var(--label);
+  border-radius: var(--radius-apple);
+}
+.doc-prose table {
+  font-size: 13.5px;
+  display: block;
+  overflow-x: auto;
+}
+.doc-prose thead th {
+  font-weight: 600;
+}
+.doc-prose blockquote {
+  font-style: normal;
+}
+.doc-prose blockquote p:first-of-type::before,
+.doc-prose blockquote p:last-of-type::after {
+  content: none;
+}
+
+/* CodeMirror: blend into the pane, SF Mono, no gutter chrome. */
+.cm-editor {
+  height: 100%;
+  background: transparent;
+  color: var(--label);
+  font-size: 13px;
+}
+.cm-editor.cm-focused {
+  outline: none;
+}
+.cm-scroller {
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  padding: 20px 0;
+}
+.cm-content {
+  caret-color: var(--accent);
+}
+.cm-cursor {
+  border-left-color: var(--accent) !important;
+}
+.cm-selectionBackground,
+.cm-focused .cm-selectionBackground {
+  background: var(--accent-soft) !important;
+}
+.cm-activeLine {
+  background: transparent;
+}
+
+/* Command palette group headings (cmdk renders them). */
+[cmdk-group-heading] {
+  padding: 10px 10px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--label-2);
+}
+
+/* ---- Phone (M1) ----------------------------------------------------------
+   Unlayered, so these win over Tailwind's utility layer without !important. */
+@media (max-width: 767px) {
+  :root {
+    --tabbar-h: 56px;
+  }
+  body {
+    font-size: 15px;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* iOS zooms into any field under 16px when it gets focus. */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+  .doc-prose {
+    font-size: 16px;
+  }
+}
+/* iOS dark grouped palette on the phone: black page, #1c1c1e cards. */
+@media (max-width: 767px) and (prefers-color-scheme: dark) {
+  :root {
+    --window: #000000;
+    --list: #000000;
+    --grouped: #1c1c1e;
+    --sidebar: rgba(22, 22, 24, 0.82);
+  }
+}
+/* On the phone every page paints --window edge to edge, so the document behind it
+   shows only in iOS 26's top edge effect, which tints from it. The grouped grey
+   there drew a grey band over black pages (11/10); match the page, as
+   every app does with its own page colour (lib/appChrome.ts). */
+@media (max-width: 767px) {
+  html,
+  body {
+    background: var(--window);
+  }
+}
+
+/* Top inset. The home-screen app's status bar is opaque (index.html: black), so
+   pages start below it and the inset is 0. An install added before that keeps a
+   see-through bar (html.translucent-bar, lib/statusBar.ts), where iOS 26 lays a
+   fading blur ~25pt below the safe area; start content below it there. */
+:root {
+  --safe-top: env(safe-area-inset-top);
+}
+@media (display-mode: standalone) and (max-width: 767px) {
+  html.translucent-bar {
+    --safe-top: calc(env(safe-area-inset-top) + 26px);
+  }
+}
+.pt-safe {
+  padding-top: var(--safe-top);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+/* iOS 26 regression, home-screen app with a see-through status bar only: with
+   viewport-fit=cover and black-translucent, 100%, 100dvh, 100svh and
+   position:fixed bottom:0 all come up short by the top safe-area inset (~59pt),
+   leaving a band under the tab bar. Only 100lvh reports the full screen. With
+   the opaque bar, 100% is the real screen. */
+@media (display-mode: standalone) {
+  html.translucent-bar,
+  html.translucent-bar body,
+  html.translucent-bar #root {
+    height: 100lvh;
+  }
+}
+
+/* Page lists never chain a drag into the window: past their top or bottom
+   they stop, so a short page can't rubber-band the column (touch-controls
+   decision 3; lib/pinWindow.ts snaps the window back if iOS moves it anyway). */
+main .overflow-y-auto,
+main .overflow-auto {
+  overscroll-behavior: contain;
+}
+
+/* BottomSheet (react-modal-sheet). Colours per app: Compound's window colour,
+   Money's Midnight panel through .ui-sheet-panel (ui.css). */
+:root {
+  --sheet-half: 56dvh;
+}
+@media (display-mode: standalone) {
+  html.translucent-bar {
+    --sheet-half: 56lvh;
+  }
+}
+.ob-sheet {
+  --sheet-bg: var(--window);
+  --sheet-radius: 14px;
+}
+/* The same iOS 26 regression as #root: fixed bottom:0 stops ~59pt short under a
+   see-through bar, so the sheet layer takes the full 100lvh too. */
+@media (display-mode: standalone) {
+  html.translucent-bar .ob-sheet-root,
+  html.translucent-bar .ob-sheet-root .react-modal-sheet-backdrop {
+    bottom: auto !important;
+    height: 100lvh !important;
+  }
+}
+
+/* Press feedback (touch-controls decision 4): the shared Pressable is this one
+   rule set rather than a wrapper on every button. iOS applies :active on
+   touch-down (the scroll locks keep a document touchstart listener) and drops
+   it as soon as a scroll starts on the element, which is exactly the spec's
+   "shows on touch-down, a scroll that starts on it cancels it". Scales:
+   buttons 0.96, cards and rows 0.985, icon buttons 0.92. It uses the `scale`
+   property, so it composes with Tailwind's translate utilities, and sits in
+   the base layer, so a utility such as active:scale-95 still wins. Reduced
+   Motion keeps it, as the spec says. */
+@layer base {
+  @media (pointer: coarse) {
+    button,
+    a[href],
+    [role='button'],
+    summary {
+      --press: 0.96;
+      transition: scale 220ms cubic-bezier(0.32, 0.72, 0, 1), opacity 220ms ease-out;
+    }
+    button.w-full,
+    a[href].w-full,
+    li > button,
+    li > a[href],
+    button.hairline-b,
+    a[href].hairline-b,
+    .ui-row,
+    .ui-cat,
+    button.ui-card,
+    .press-row {
+      --press: 0.985;
+    }
+    .press-icon,
+    .ui-icon-btn {
+      --press: 0.92;
+    }
+    .press-none {
+      --press: 1;
+    }
+    button:not(:disabled):active,
+    a[href]:active,
+    [role='button']:active,
+    summary:active {
+      scale: var(--press);
+      transition-duration: 60ms;
+    }
+  }
+}
+
+/* The command palette fades in (it's a top panel, so it doesn't slide). */
+@keyframes ob-fade-in {
+  from { opacity: 0; }
+}
+.ob-fade {
+  animation: ob-fade-in 150ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-fade { animation: none; }
+}
+
+/* The tab bar steps aside while the keyboard is up (lib/viewport.ts sets data-kb). */
+html[data-kb] .hide-with-keyboard {
+  display: none;
+}

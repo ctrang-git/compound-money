@@ -1,0 +1,201 @@
+/* Money on the desktop: Net worth, Investments and Plan (desktop overhaul, 12/2026).
+   Everything here is prefixed dk-money-p- (spend.css owns the other dk-money- names,
+   and both sheets are always loaded) and used only by the desktop screens in this
+   folder; colours come from the theme's variables. The phone never draws
+   these classes, and the dialog rules at the foot sit inside a desktop media query. */
+
+/* ── Shared ── */
+.dk-money-p-hero { padding: 22px 22px 20px; border-radius: 22px; }
+.dk-money-p-hero .ui-hero-value { font-size: clamp(38px, 3.4vw, 50px); }
+.dk-money-p-hero .ui-hero-tiles { margin-top: 18px; }
+.dk-money-p-eye { transition: background 0.12s ease, color 0.12s ease; }
+.dk-money-p-eye:hover { background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.85); }
+.dk-money-p-total { font-size: 15px; font-weight: 800; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dk-money-p-total .dk-muted { font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.dk-money-p-meter { height: 6px; overflow: hidden; border-radius: 3px; background: var(--tile); }
+.dk-money-p-meter > div { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
+.dk-money-p-row { gap: 12px; padding: 10px 18px; }
+.dk-money-p-row .ui-row-name { font-size: 13.5px; }
+.dk-money-p-row .ui-row-sub { font-size: 12px; }
+.dk-money-p-row .ui-row-amount { font-size: 14px; }
+.dk-money-p-foot { padding: 10px 18px 12px; border-top: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.dk-money-p-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin: -6px 0 14px; }
+.dk-money-p-notices { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.dk-money-p-notices .ui-notice { margin-top: 0; border-radius: 14px; padding: 10px 14px; font-size: 13px; }
+.dk-money-p-note { padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; font-size: 13px; color: var(--muted); }
+
+/* ── History chart as a card ── */
+.dk-money-p-chart .dk-card-head { min-height: 32px; }
+.dk-money-p-hist { margin-top: 30px; }
+.dk-money-p-hist .ui-hist-edge { font-size: 10.5px; }
+.dk-money-p-chart .ui-axis { margin-top: 8px; font-size: 10.5px; }
+.dk-money-p-fill { display: flex; min-height: 0; flex: 1; flex-direction: column; }
+.dk-money-p-fill .dk-card-body { display: flex; min-height: 0; flex: 1; flex-direction: column; }
+.dk-money-p-fill .dk-money-p-hist { height: auto !important; min-height: 220px; flex: 1; }
+.dk-money-p-fill.short .dk-money-p-hist { min-height: 176px; }
+
+/* ── Net worth ── */
+.dk-money-p-alloc { display: flex; height: 18px; gap: 3px; }
+.dk-money-p-alloc-group { display: flex; min-width: 4px; flex-basis: 0; overflow: hidden; border-radius: 6px; }
+.dk-money-p-alloc-group > div { flex-basis: 0; min-width: 0; }
+.dk-money-p-alloc-group > div + div { border-left: 2px solid var(--card); }
+.dk-money-p-alloc-group > div:nth-child(even) { background: rgba(0, 0, 0, 0.22); }
+.dk-money-p-alloc-group > div:hover { background: rgba(255, 255, 255, 0.18); }
+.dk-money-p-owed { display: flex; height: 6px; gap: 2px; margin-top: 5px; }
+.dk-money-p-owed > div { min-width: 3px; border-radius: 3px; }
+.dk-money-p-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 18px; margin-top: 16px; }
+.dk-money-p-legend p { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.dk-money-p-legend b { display: block; margin-top: 4px; font-size: 17px; font-weight: 800; letter-spacing: -0.4px; font-variant-numeric: tabular-nums; }
+.dk-money-p-legend small { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.dk-money-p-moves { padding: 6px 18px 4px; }
+.dk-money-p-move { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(40px, 1fr) auto; align-items: center; gap: 12px; padding: 8px 0; }
+.dk-money-p-move p { display: flex; min-width: 0; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+.dk-money-p-move p > span:last-child { min-width: 0; }
+.dk-money-p-move p small { display: block; overflow: hidden; margin-top: 1px; font-size: 11.5px; font-weight: 600; color: var(--muted); text-overflow: ellipsis; }
+.dk-money-p-move b { min-width: 64px; text-align: right; font-size: 14px; font-weight: 800; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; }
+.dk-money-p-move.sum { margin-top: 4px; border-top: 1px solid var(--line); }
+.dk-money-p-move.sum p { font-weight: 600; color: var(--muted); }
+
+.dk-money-p-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; align-items: start; margin-top: 16px; }
+.dk-money-p-groups .ui-row-right .ui-ret { font-size: 11.5px; }
+
+/* ── Investments ── */
+.dk-money-p-hero.fill { display: flex; flex: 1; flex-direction: column; }
+.dk-money-p-hero.fill .ui-hero-tiles { margin-top: auto; padding-top: 18px; }
+.dk-money-p-hero .ui-hero-tile { min-width: 0; }
+.dk-money-p-hero .ui-hero-tile b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.dk-money-p-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 16px; }
+@media (min-width: 1400px) { .dk-money-p-split { grid-template-columns: minmax(0, 1fr) 372px; } }
+
+.dk-money-p-holdings { overflow-x: auto; container-type: inline-size; }
+.dk-money-p-table th, .dk-money-p-table td { padding: 9px 10px; white-space: nowrap; }
+.dk-money-p-table th { position: static; }
+.dk-money-p-table th button { display: inline-flex; align-items: center; gap: 4px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+.dk-money-p-table th button.on { color: var(--text); }
+.dk-money-p-table th button span { display: inline-block; width: 8px; font-size: 8px; }
+.dk-money-p-table th.num button { flex-direction: row-reverse; }
+.dk-money-p-table td small { display: block; overflow: hidden; margin-top: 1px; font-size: 11.5px; font-weight: 500; color: var(--muted); text-overflow: ellipsis; }
+.dk-money-p-table td.name { width: 100%; max-width: 0; min-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+.dk-money-p-table tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.dk-money-p-table tfoot td { border-top: 1px solid var(--line); border-bottom: 0; background: color-mix(in srgb, var(--tile) 40%, transparent); }
+.dk-money-p-table tfoot td:first-child { border-bottom-left-radius: 20px; }
+.dk-money-p-table tfoot td:last-child { border-bottom-right-radius: 20px; }
+.dk-card-body.flush:has(> .dk-money-p-holdings:last-child) { padding-bottom: 0; }
+.dk-money-p-tk { font-size: 13.5px; font-weight: 800; letter-spacing: -0.2px; }
+.dk-money-p-tk i { font-style: normal; font-weight: 500; color: var(--muted); }
+.dk-money-p-weight { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.dk-money-p-weight .dk-money-p-meter { width: 56px; height: 4px; }
+/* Narrow cards drop the columns the holding's detail still shows: price first, then shares and cost basis, then the account. */
+@container (max-width: 880px) { .dk-money-p-table .c1 { display: none; } }
+@container (max-width: 780px) { .dk-money-p-table .c2 { display: none; } }
+@container (max-width: 560px) { .dk-money-p-table .c3 { display: none; } }
+
+.dk-money-p-allocbody { container-type: inline-size; }
+.dk-money-p-callouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.dk-money-p-callouts > div { min-width: 0; padding: 11px 12px; border-radius: 14px; background: var(--tile); }
+.dk-money-p-callouts > div.wide { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
+.dk-money-p-callouts > div.wide b { grid-row: 1 / 3; grid-column: 2; margin-top: 0; font-size: 26px; letter-spacing: -0.8px; color: var(--investments); }
+.dk-money-p-callouts p { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.dk-money-p-callouts b { display: block; margin-top: 4px; font-size: 19px; font-weight: 800; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+.dk-money-p-callouts small { display: block; overflow: hidden; margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.dk-money-p-bars { margin-top: 14px; }
+.dk-money-p-bars > div { display: grid; grid-template-columns: 62px minmax(0, 1fr) 48px 64px; align-items: center; gap: 10px; padding: 6px 0; font-variant-numeric: tabular-nums; }
+.dk-money-p-bars span { overflow: hidden; font-size: 12.5px; font-weight: 700; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.dk-money-p-bars .top span { color: var(--text); }
+.dk-money-p-bars b { text-align: right; font-size: 13px; font-weight: 800; }
+.dk-money-p-bars small { text-align: right; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.dk-money-p-bars .dk-money-p-meter { height: 8px; border-radius: 4px; }
+.dk-money-p-bars .dk-money-p-meter > div { border-radius: 4px; }
+.dk-money-p-bars .dk-money-p-meter.rest > div { opacity: 0.45; }
+@container (min-width: 640px) {
+  .dk-money-p-allocgrid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 28px; align-items: start; }
+  .dk-money-p-allocgrid .dk-money-p-callouts { grid-template-columns: minmax(0, 1fr); }
+  .dk-money-p-allocgrid .dk-money-p-callouts > div.wide { grid-column: auto; }
+  .dk-money-p-allocgrid .dk-money-p-bars { margin-top: 0; }
+}
+
+/* ── Plan ── */
+.dk-money-p-stmt { padding: 4px 18px 8px; }
+.dk-money-p-stmt > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.dk-money-p-stmt p { min-width: 0; font-size: 13.5px; font-weight: 600; }
+.dk-money-p-stmt p small { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 500; color: var(--muted); }
+.dk-money-p-stmt b { flex-shrink: 0; font-size: 14px; font-weight: 800; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; }
+.dk-money-p-stmt .sum { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.dk-money-p-stmt .sum p { font-weight: 800; }
+.dk-money-p-stmt .sum b { font-size: 16px; color: var(--hero-value); }
+.dk-money-p-stmt .sum b.ui-over { color: var(--bad); }
+.dk-money-p-stmt .part { padding-left: 14px; }
+.dk-money-p-stmt .part p { color: var(--muted); }
+
+.dk-money-p-accts { columns: 2 300px; column-gap: 12px; }
+.dk-money-p-acct { break-inside: avoid; margin-bottom: 12px; padding: 12px 6px 6px; border-radius: 16px; background: var(--tile); }
+.dk-money-p-accts > :last-child { margin-bottom: 0; }
+.dk-money-p-acct .head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 10px; }
+.dk-money-p-acct h3 { overflow: hidden; font-size: 13.5px; font-weight: 800; letter-spacing: -0.2px; text-overflow: ellipsis; white-space: nowrap; }
+.dk-money-p-acct .head b { flex-shrink: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.3px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.dk-money-p-acct.quiet h3 { color: var(--muted); }
+.dk-money-p-splitbar { display: flex; height: 8px; gap: 2px; overflow: hidden; margin: 10px 10px 6px; border-radius: 4px; background: color-mix(in srgb, var(--text) 9%, transparent); }
+.dk-money-p-splitbar > div { min-width: 0; flex-basis: 0; }
+.dk-money-p-job { display: flex; width: 100%; min-width: 0; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 11px; text-align: left; }
+button.dk-money-p-job:hover { background: color-mix(in srgb, var(--text) 7%, transparent); }
+.dk-money-p-job .name { display: block; overflow: hidden; font-size: 13.5px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.dk-money-p-job small { display: block; overflow: hidden; margin-top: 1px; font-size: 11.5px; font-weight: 500; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.dk-money-p-job small.ui-over { color: var(--bad); white-space: normal; }
+.dk-money-p-job b { flex-shrink: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; }
+.dk-money-p-job b.gold { color: var(--hero-value); }
+.dk-money-p-job.left { margin-top: 2px; border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); border-radius: 0; padding-top: 9px; padding-bottom: 8px; }
+.dk-money-p-acct .head + .dk-money-p-job.left { margin-top: 8px; }
+.dk-money-p-job.left .name { color: var(--muted); }
+
+.dk-money-p-secs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; align-items: start; margin-top: 24px; }
+.dk-money-p-sec { min-width: 0; grid-column: span var(--s2); }
+.dk-money-p-cards { display: grid; grid-template-columns: repeat(var(--s2), minmax(0, 1fr)); gap: 12px 16px; }
+@media (min-width: 1100px) {
+  .dk-money-p-secs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dk-money-p-sec { grid-column: span var(--s3); }
+  .dk-money-p-cards { grid-template-columns: repeat(var(--s3), minmax(0, 1fr)); }
+}
+@media (min-width: 1400px) {
+  .dk-money-p-secs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dk-money-p-sec { grid-column: span var(--s4); }
+  .dk-money-p-cards { grid-template-columns: repeat(var(--s4), minmax(0, 1fr)); }
+}
+.dk-money-p-sec-head { display: flex; min-height: 20px; align-items: baseline; gap: 10px; padding: 0 4px 9px; }
+.dk-money-p-goal { display: flex; min-width: 0; flex-direction: column; padding: 14px 16px 13px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); text-align: left; transition: border-color 0.14s ease, background 0.14s ease; }
+button.dk-money-p-goal:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: color-mix(in srgb, var(--card) 86%, var(--tile)); }
+.dk-money-p-goal.dim { opacity: 0.62; }
+.dk-money-p-goal .top { display: flex; align-items: center; gap: 11px; }
+.dk-money-p-goal .name { display: flex; min-width: 0; align-items: center; font-size: 14px; font-weight: 800; letter-spacing: -0.2px; }
+.dk-money-p-goal .name > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dk-money-p-goal .name .ui-tag { flex-shrink: 0; }
+.dk-money-p-goal .sub { overflow: hidden; margin-top: 1px; font-size: 12px; font-weight: 500; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.dk-money-p-goal .amt { display: flex; align-items: baseline; gap: 6px; margin-top: 14px; font-variant-numeric: tabular-nums; }
+.dk-money-p-goal .amt b { font-size: 20px; font-weight: 800; letter-spacing: -0.6px; }
+.dk-money-p-goal .amt span { overflow: hidden; font-size: 12.5px; font-weight: 600; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.dk-money-p-goal .amt i { margin-left: auto; font-size: 12px; font-style: normal; font-weight: 700; color: var(--muted); }
+.dk-money-p-goal .dk-money-p-meter { margin-top: 9px; }
+.dk-money-p-nobar { height: 6px; margin-top: 9px; }
+.dk-money-p-goal .foot { overflow: hidden; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dk-money-p-goal .dk-money-p-meter + .foot, .dk-money-p-goal .dk-money-p-nobar + .foot { margin-top: 10px; }
+.dk-money-p-none { padding: 16px; border: 1px dashed var(--line); border-radius: 18px; font-size: 13px; color: var(--muted); }
+
+/* ── Money's sheets as desktop dialogs (PlanSheet): pointer feedback and buttons at window scale ── */
+@media (min-width: 768px) {
+  .dk-money-p-dlg .ui-primary { height: 40px; margin-top: 14px; border-radius: 12px; font-size: 14px; }
+  .dk-money-p-dlg .ui-primary:not(:disabled):hover,
+  .dk-money-p-dlg button.ui-chip:hover,
+  .dk-money-p-dlg .ui-icons button:hover,
+  .dk-money-p-dlg .ui-confirm-btn:hover { filter: brightness(1.16); }
+  .dk-money-p-dlg .ui-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .dk-money-p-dlg .ui-sheet-x:hover { background: var(--tile); color: var(--text); }
+  .dk-money-p-dlg .ui-sheet-footer { padding-bottom: 12px; }
+  .dk-money-p-dlg .ui-sheet-footer .ui-primary { margin-top: 0; }
+  .dk-money-p-dlg .ui-input:focus, .dk-money-p-dlg .ui-input-sm:focus { box-shadow: 0 0 0 2px var(--accent-soft), 0 0 0 1px var(--accent) inset; }
+}
+
+/* ── CSV import (the body the Categories screen puts in its card): a drop target ── */
+.dk-money-p-csv { border-radius: 12px; outline: 1.5px dashed transparent; outline-offset: 8px; transition: outline-color 0.12s ease, background 0.12s ease; }
+.dk-money-p-csv.over { background: var(--accent-soft); outline-color: var(--accent); }
