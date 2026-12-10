@@ -4,7 +4,7 @@
 // - Navigations: network first (a fresh deploy loads when online), the cached
 //   index.html when the network fails or stalls, so the app opens offline.
 // - Built files: cache first; their names carry a content hash.
-// - Other origins (Supabase) and /classic are never touched.
+// - Other origins are never touched.
 // It waits to take over until the page says so (see src/lib/sw.ts).
 
 const BUILD = __BUILD__
@@ -59,7 +59,7 @@ self.addEventListener('fetch', (e) => {
 self.addEventListener('push', (e) => {
   let data = {}
   try { data = e.data ? e.data.json() : {} } catch { data = { body: e.data && e.data.text() } }
-  e.waitUntil(self.registration.showNotification(data.title || 'Open Brain', {
+  e.waitUntil(self.registration.showNotification(data.title || 'Compound Money', {
     body: data.body || '',
     tag: data.tag,
     data: { url: data.url || '/' },
