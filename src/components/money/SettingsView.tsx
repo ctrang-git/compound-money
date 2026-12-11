@@ -51,7 +51,7 @@ export function SettingsView() {
               <BankTile name={l.institution_name} logo={l.logo} color={l.primary_color} fallback="#5b8cff" />
               <div className="ui-row-main">
                 <p className="ui-row-name">{l.institution_name}</p>
-                <p className="ui-row-sub">{l.status === 'ok' ? syncedLabel(l.last_synced_at) : l.status === 'login_required' ? 'Needs you to sign in again' : `Error: ${l.error_code}`}</p>
+                <p className="ui-row-sub">{l.status === 'ok' ? syncedLabel(l.last_synced_at) : l.status === 'login_required' ? 'Needs you to sign in again' : l.error_code === 'ERROR' ? 'Didn’t sync: a problem in this app, not your bank' : `Didn’t sync (${l.error_code})`}</p>
               </div>
               <span className="flex gap-3">
                 <button className="ui-top-action" disabled={busy} onClick={() => reconnect(l.id)}>Reconnect</button>

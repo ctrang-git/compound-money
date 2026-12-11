@@ -67,6 +67,10 @@ function parseLogic(s: string, joiner: 'or' | 'and'): Cond {
 }
 
 const jsonish = (v: unknown) => (v !== null && typeof v === 'object' && !Array.isArray(v) && !(v instanceof Date) ? JSON.stringify(v) : v)
+// A value written into a row: arrays too go as JSON, because no table has a Postgres array column,
+// so an array there is always jsonb. node-pg would otherwise send it as an array literal ("{...}"),
+// which jsonb rejects. Filters keep real arrays (= any($1)).
+const rowValue = (v: unknown) => (Array.isArray(v) ? JSON.stringify(v) : v)
 const colList = (cols: string[]) => cols.map((c) => (c === '*' ? '*' : id(c))).join(', ')
 
 class Query<T = unknown> implements PromiseLike<Result<T>> {
@@ -154,7 +158,7 @@ class Query<T = unknown> implements PromiseLike<Result<T>> {
         case 'upsert': {
           if (!this.rows.length) return { data: (this.one ? null : []) as T, error: null }
           const keys = [...new Set(this.rows.flatMap((r) => Object.keys(r)))]
-          const values = this.rows.map((r) => `(${keys.map((k) => (k in r ? p(r[k]) : 'default')).join(', ')})`)
+          const values = this.rows.map((r) => `(${keys.map((k) => (k in r ? p(rowValue(r[k])) : 'default')).join(', ')})`)
           text = `insert into ${t} (${keys.map(id).join(', ')}) values ${values.join(', ')}`
           if (this.op === 'upsert') {
             const set = keys.filter((k) => !this.conflict.includes(k))
@@ -165,7 +169,7 @@ class Query<T = unknown> implements PromiseLike<Result<T>> {
         case 'update': {
           const keys = Object.keys(this.patch)
           if (!keys.length) return { data: null, error: null }
-          const set = keys.map((k) => `${id(k)} = ${p(this.patch[k])}`).join(', ')
+          const set = keys.map((k) => `${id(k)} = ${p(rowValue(this.patch[k]))}`).join(', ')
           text = `update ${t} set ${set}${where()}`
           break
         }

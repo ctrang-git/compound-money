@@ -135,6 +135,7 @@ export function NetWorthView() {
               : l.error_code === 'PENDING_DISCONNECT' || l.error_code === 'PENDING_EXPIRATION' ? `${l.institution_name} will disconnect within a week unless you sign in again.`
               : l.status === 'login_required' ? `${l.institution_name} needs you to sign in again.`
               : l.error_code === 'TOKEN_KEY_CHANGED' ? `${l.institution_name} can’t be read: APP_SECRET changed. Put the old one back, or remove and relink this bank in Settings.`
+              : l.error_code === 'ERROR' ? `${l.institution_name} didn’t sync because of a problem in this app, not at your bank. Press Sync to try again; if it keeps happening, see “If something goes wrong” in the setup guide.`
               : `${l.institution_name} didn’t sync (${l.error_code}).`
           }</p>
           {(l.status === 'login_required' || l.error_code === 'NEW_ACCOUNTS_AVAILABLE') && <button onClick={() => link(l.id)} disabled={busy}>{l.status === 'ok' ? 'Add' : 'Reconnect'}</button>}

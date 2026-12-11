@@ -102,7 +102,12 @@ async function detectPlaidEnv(sql: Sql, fetchFn?: typeof fetch): Promise<{ env: 
 
 /** Resolves secret, password and Plaid environment once per process. Safe to call on every request. */
 export async function prepare(sql: Sql, opts: { fetchFn?: typeof fetch } = {}) {
-  if (state && !state.keysProblem) return state
+  if (state && !state.keysProblem) {
+    // Vercel runs several copies at once, some started before the password was chosen on another.
+    // Until this copy has seen one, look again, or it would turn away a valid sign-in.
+    if (!state.passwordHash && !process.env.APP_PASSWORD) state.passwordHash = await setting(sql, 'password_hash')
+    return state
+  }
   await put(sql, 'app_secret', randomBytes(32).toString('base64url'), false)
   const appSecretValue = (await setting(sql, 'app_secret'))!
   const passwordHash = await setting(sql, 'password_hash')
