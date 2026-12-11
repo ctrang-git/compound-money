@@ -145,7 +145,7 @@ export function NetWorthView() {
       {start?.redirectMissing && (
         <p className="ui-note">
           Some big banks (Chase, Capital One, Bank of America) sign you in on their own site. To use them from your phone, add
-          {' '}<b className="select-all">{start.redirectMissing}</b>{' '}under Allowed redirect URIs in dashboard.plaid.com → Developers → API.
+          {' '}<b className="select-all">{start.redirectMissing}</b>{' '}under Allowed redirect URIs in dashboard.plaid.com → Build → API.
         </p>
       )}
 

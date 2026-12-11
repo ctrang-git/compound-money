@@ -44,8 +44,8 @@ STEP 3. OPEN THE APP
 
 STEP 4. ADD A PRACTICE BANK
 1. On the first screen ("Add your first bank", in the Net worth tab), click "Add a bank account". Plaid's window opens.
-2. If Plaid first asks for a phone number, click "Continue without phone number". Search for "First Platypus" and pick the plain "First Platypus Bank" (not the "OAuth" ones). Hand over: I sign in with username user_good and password pass_good (Plaid's practice login, not my real one), then I click through Plaid's screens until its window closes. The last one says the app "is building something new" and asks me to "Share data": that's normal for a personal app, and I click it.
-3. Accounts, balances and a net worth appear; purchases follow within a minute (press "Sync" at the top if Spending is still empty). Show me around in a few sentences: Net worth, Investments, Spending (purchases sorted into categories; anything unsure waits in Needs review, and filing one teaches the app), and Plan (savings goals and trips).
+2. If Plaid first asks for a phone number, click "Continue without phone number". Search for "First Platypus" and pick the plain "First Platypus Bank" (not the "OAuth" ones). Hand over: I sign in with username user_good and password pass_good (Plaid's practice login, not my real one), then I click through Plaid's screens until its window closes. The last one says the app "is building something new" and asks me to "Share data": that's normal for a personal app, and I click it. If Plaid then offers to "Connect faster next time", I click "Finish without saving".
+3. Give it up to half a minute after Plaid closes: the screen still says "Add your first bank" while it saves, then accounts, balances and a net worth appear. Purchases follow within a minute (press "Sync" at the top if Spending is still empty). Show me around in a few sentences: Net worth, Investments, Spending (purchases sorted into categories; anything unsure waits in Needs review, and filing one teaches the app), and Plan (savings goals and trips).
 
 STEP 5. PUT IT ON MY PHONE
 Hand over: on my phone I open the app's address and sign in with my password, then:
@@ -55,9 +55,9 @@ It then opens from its own icon like any app.
 
 STEP 6. MY REAL BANKS
 1. Open https://dashboard.plaid.com/developers/keys. If there's a Production secret, go on. If Plaid asks me to request Production access first, hand over to me for that form (personal budgeting app, my own accounts) and wait until it's granted.
-2. In Plaid → Developers → API → Allowed redirect URIs, add my app's address followed by /money/oauth (for example https://compound-money-something.vercel.app/money/oauth), and save. You can type this one yourself: it's an address, not a key. Banks that sign you in on their own website need it.
-3. In my app: Net worth → the gear → Remove each practice bank.
-4. In Vercel: my project → Environment Variables (in the left sidebar, or under Settings) → PLAID_SECRET → Edit. Hand over: I paste the Production secret from Plaid → Developers → Keys. Then Deployments → the top one → ⋯ → Redeploy, and "Redeploy" again in the box that opens.
+2. In Plaid → Build → API, next to "Allowed redirect URIs" click "Configure", then "Add new URI", type my app's address followed by /money/oauth (for example https://compound-money-something.vercel.app/money/oauth), and click "Save changes". Leave any address already there. You can type this one yourself: it's an address, not a key. Plaid then asks for my Plaid password: hand over to me for that. Banks that sign you in on their own website need this address.
+3. In my app: Net worth → the gear → "Remove" next to each practice bank, then "Disconnect" to confirm.
+4. In Vercel: my project → Environment Variables (in the left sidebar, or under Settings) → PLAID_SECRET → ⋯ → Edit (orange "Needs Attention" labels on that page are normal). Hand over: I paste the Production secret from Plaid → Build → Keys and click "Save". Then Deployments → the top one → ⋯ → Redeploy, and "Redeploy" again in the box that opens.
 5. In my app, "Add a bank account" now shows my real banks; I sign in to mine.
 6. If my bank is missing (Chase especially) or won't finish signing in: in the Plaid dashboard, help me complete the company profile and, if offered, the security questionnaire. Some big banks only appear after those, and Plaid's review of them can take a while.
 
@@ -75,7 +75,7 @@ Start with Step 1: ask me whether I already have a Plaid account.
 
 The same steps, without Claude.
 
-**1. Plaid keys.** Create an account at [dashboard.plaid.com/signup](https://dashboard.plaid.com/signup) (for company, put your own name; for use case, "a personal budgeting app for my own accounts"). Open **Developers → Keys** and keep the page open: you need the **client_id** and the **Sandbox** secret.
+**1. Plaid keys.** Create an account at [dashboard.plaid.com/signup](https://dashboard.plaid.com/signup) (for company, put your own name; for use case, "a personal budgeting app for my own accounts"). Open **Build → Keys** and keep the page open: you need the **client_id** and the **Sandbox** secret.
 
 **2. Deploy.** Click this button:
 
@@ -88,17 +88,17 @@ The same steps, without Claude.
 
 **3. Open the app.** Click the picture of your app (or **Visit**); it opens in a new tab. Its address looks like `compound-money-something.vercel.app`: bookmark it. The first screen asks you to **choose a password** (10+ characters, one you haven't used elsewhere; ignore any saved password Chrome offers).
 
-**4. Add a practice bank.** Tap **Add a bank account**. If Plaid asks for a phone number, choose **Continue without phone number**. Search for First Platypus, pick the plain **First Platypus Bank** (not the OAuth ones) and sign in with username `user_good`, password `pass_good`. Those are Plaid's practice login, not yours. Plaid's last screen says the app "is building something new": that's normal for a personal app, so press **Share data**. Your test accounts and net worth appear, and spending follows within a minute (press **Sync** if not).
+**4. Add a practice bank.** Tap **Add a bank account**. If Plaid asks for a phone number, choose **Continue without phone number**. Search for First Platypus, pick the plain **First Platypus Bank** (not the OAuth ones) and sign in with username `user_good`, password `pass_good`. Those are Plaid's practice login, not yours. Plaid's last screen says the app "is building something new": that's normal for a personal app, so press **Share data**. Your test accounts and net worth appear, and spending follows within a minute (press **Sync** if not). If Plaid offers to "Connect faster next time", choose **Finish without saving**; the app then takes up to half a minute to fill in.
 
 **5. Put it on your phone.** Open the address on your phone and sign in, then:
 - **iPhone (Safari):** Share → **Add to Home Screen** → **Add**.
 - **Android (Chrome):** ⋮ → **Add to Home screen** (or **Install app**).
 
 **6. Switch to your real banks** (when you're ready):
-1. Open Plaid → **Developers → Keys**. If there's a **Production** secret, you're set. If Plaid asks you to request Production access first, fill in that form (personal budgeting app, your own accounts). Many new accounts can connect real banks right away.
-2. In Plaid → **Developers → API → Allowed redirect URIs**, add your app's address followed by `/money/oauth`, for example `https://compound-money-something.vercel.app/money/oauth`. Banks that sign you in on their own website (Chase, Capital One, Bank of America and others) need it to work from your phone. The app also shows you this exact address when it's needed.
-3. In the app: Net worth → ⚙︎ → **Remove** each practice bank.
-4. In Vercel → your project → **Environment Variables** (in the left sidebar, or under Settings), edit `PLAID_SECRET` and paste your **Production** secret. Then **Deployments** → the top one → **⋯** → **Redeploy**, and **Redeploy** again in the box that opens. The app notices the switch by itself.
+1. Open Plaid → **Build → Keys**. If there's a **Production** secret, you're set. If Plaid asks you to request Production access first, fill in that form (personal budgeting app, your own accounts). Many new accounts can connect real banks right away.
+2. In Plaid → **Build → API**, next to **Allowed redirect URIs** click **Configure** → **Add new URI**, and add your app's address followed by `/money/oauth` (then **Save changes**; Plaid asks for your Plaid password), for example `https://compound-money-something.vercel.app/money/oauth`. Banks that sign you in on their own website (Chase, Capital One, Bank of America and others) need it to work from your phone. The app also shows you this exact address when it's needed.
+3. In the app: Net worth → ⚙︎ → **Remove** each practice bank, then **Disconnect**.
+4. In Vercel → your project → **Environment Variables** (in the left sidebar, or under Settings), edit `PLAID_SECRET` (⋯ → **Edit**; orange "Needs Attention" labels there are normal) and paste your **Production** secret. Then **Deployments** → the top one → **⋯** → **Redeploy**, and **Redeploy** again in the box that opens. The app notices the switch by itself.
 5. **Add a bank account** now lists real banks. History fills in over a few minutes, up to two years where your bank allows.
 6. If your bank is missing (Chase especially) or won't finish signing in, complete Plaid's **company profile** and, if offered, the **security questionnaire**. Some big banks only appear after those, and their review can take a while.
 
@@ -117,7 +117,7 @@ The same steps, without Claude.
 | What you see | What to do |
 |---|---|
 | **Almost there** with a list | Something's missing. Do exactly what it lists, then press **Check again**. Settings changed in Vercel need a **Redeploy** (Deployments → the top one → ⋯ → Redeploy). |
-| "PLAID_CLIENT_ID / PLAID_SECRET don't work together" | Copy both again from Plaid → Developers → Keys; look for a missing character or an extra space. |
+| "PLAID_CLIENT_ID / PLAID_SECRET don't work together" | Copy both again from Plaid → Build → Keys; look for a missing character or an extra space. |
 | Stuck on "Preparing deployment…" for over five minutes | Refresh the page. If your copy on GitHub is still empty, start again from the Deploy button. |
 | "Sign in first" right after choosing your password, even after signing in again | Your copy is from before a fix: **Redeploy** (Deployments → the top one → ⋯ → Redeploy), then sign in. |
 | Forgot your password | In Vercel → Environment Variables, add `APP_PASSWORD` with a new password, then Redeploy and sign in with it. |

@@ -29,8 +29,8 @@ STEP 3. OPEN THE APP
 
 STEP 4. ADD A PRACTICE BANK
 1. On the first screen ("Add your first bank", in the Net worth tab), click "Add a bank account". Plaid's window opens.
-2. If Plaid first asks for a phone number, click "Continue without phone number". Search for "First Platypus" and pick the plain "First Platypus Bank" (not the "OAuth" ones). Hand over: I sign in with username user_good and password pass_good (Plaid's practice login, not my real one), then I click through Plaid's screens until its window closes. The last one says the app "is building something new" and asks me to "Share data": that's normal for a personal app, and I click it.
-3. Accounts, balances and a net worth appear; purchases follow within a minute (press "Sync" at the top if Spending is still empty). Show me around in a few sentences: Net worth, Investments, Spending (purchases sorted into categories; anything unsure waits in Needs review, and filing one teaches the app), and Plan (savings goals and trips).
+2. If Plaid first asks for a phone number, click "Continue without phone number". Search for "First Platypus" and pick the plain "First Platypus Bank" (not the "OAuth" ones). Hand over: I sign in with username user_good and password pass_good (Plaid's practice login, not my real one), then I click through Plaid's screens until its window closes. The last one says the app "is building something new" and asks me to "Share data": that's normal for a personal app, and I click it. If Plaid then offers to "Connect faster next time", I click "Finish without saving".
+3. Give it up to half a minute after Plaid closes: the screen still says "Add your first bank" while it saves, then accounts, balances and a net worth appear. Purchases follow within a minute (press "Sync" at the top if Spending is still empty). Show me around in a few sentences: Net worth, Investments, Spending (purchases sorted into categories; anything unsure waits in Needs review, and filing one teaches the app), and Plan (savings goals and trips).
 
 STEP 5. PUT IT ON MY PHONE
 Hand over: on my phone I open the app's address and sign in with my password, then:
@@ -40,9 +40,9 @@ It then opens from its own icon like any app.
 
 STEP 6. MY REAL BANKS
 1. Open https://dashboard.plaid.com/developers/keys. If there's a Production secret, go on. If Plaid asks me to request Production access first, hand over to me for that form (personal budgeting app, my own accounts) and wait until it's granted.
-2. In Plaid → Developers → API → Allowed redirect URIs, add my app's address followed by /money/oauth (for example https://compound-money-something.vercel.app/money/oauth), and save. You can type this one yourself: it's an address, not a key. Banks that sign you in on their own website need it.
-3. In my app: Net worth → the gear → Remove each practice bank.
-4. In Vercel: my project → Environment Variables (in the left sidebar, or under Settings) → PLAID_SECRET → Edit. Hand over: I paste the Production secret from Plaid → Developers → Keys. Then Deployments → the top one → ⋯ → Redeploy, and "Redeploy" again in the box that opens.
+2. In Plaid → Build → API, next to "Allowed redirect URIs" click "Configure", then "Add new URI", type my app's address followed by /money/oauth (for example https://compound-money-something.vercel.app/money/oauth), and click "Save changes". Leave any address already there. You can type this one yourself: it's an address, not a key. Plaid then asks for my Plaid password: hand over to me for that. Banks that sign you in on their own website need this address.
+3. In my app: Net worth → the gear → "Remove" next to each practice bank, then "Disconnect" to confirm.
+4. In Vercel: my project → Environment Variables (in the left sidebar, or under Settings) → PLAID_SECRET → ⋯ → Edit (orange "Needs Attention" labels on that page are normal). Hand over: I paste the Production secret from Plaid → Build → Keys and click "Save". Then Deployments → the top one → ⋯ → Redeploy, and "Redeploy" again in the box that opens.
 5. In my app, "Add a bank account" now shows my real banks; I sign in to mine.
 6. If my bank is missing (Chase especially) or won't finish signing in: in the Plaid dashboard, help me complete the company profile and, if offered, the security questionnaire. Some big banks only appear after those, and Plaid's review of them can take a while.
 

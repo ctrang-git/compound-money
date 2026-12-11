@@ -51,8 +51,8 @@ const SETTINGS = 'In Vercel: your project → Settings → Environment Variables
 /** Settings that stop the app before it can even try: missing keys or no database. */
 export function checkEnv(): EnvProblem[] {
   const out: EnvProblem[] = []
-  if (!clientId()) out.push({ name: 'PLAID_CLIENT_ID', problem: 'is missing', fix: `Copy the client_id from dashboard.plaid.com → Developers → Keys. ${SETTINGS}` })
-  if (!secret()) out.push({ name: 'PLAID_SECRET', problem: 'is missing', fix: `Copy the Sandbox secret (or, for real banks, the Production secret) from dashboard.plaid.com → Developers → Keys. ${SETTINGS}` })
+  if (!clientId()) out.push({ name: 'PLAID_CLIENT_ID', problem: 'is missing', fix: `Copy the client_id from dashboard.plaid.com → Build → Keys. ${SETTINGS}` })
+  if (!secret()) out.push({ name: 'PLAID_SECRET', problem: 'is missing', fix: `Copy the Sandbox secret (or, for real banks, the Production secret) from dashboard.plaid.com → Build → Keys. ${SETTINGS}` })
   if (process.env.APP_SECRET && process.env.APP_SECRET.length < 24) out.push({ name: 'APP_SECRET', problem: 'is set but shorter than 24 characters', fix: `Delete it (the app makes its own) or make it longer. ${SETTINGS}` })
   if (process.env.VERCEL && !databaseUrl()) out.push({ name: 'Database', problem: 'isn’t connected', fix: 'In Vercel: your project → Storage → Create Database → Neon (free) → connect it to this project. Then Redeploy.' })
   return out
@@ -96,7 +96,7 @@ async function detectPlaidEnv(sql: Sql, fetchFn?: typeof fetch): Promise<{ env: 
   }
   return {
     env: null,
-    problem: { name: 'PLAID_CLIENT_ID / PLAID_SECRET', problem: 'don’t work together', fix: `Copy both again from dashboard.plaid.com → Developers → Keys: the client_id, and the secret next to Sandbox (or Production). Check for a missing character or an extra space. ${SETTINGS}` },
+    problem: { name: 'PLAID_CLIENT_ID / PLAID_SECRET', problem: 'don’t work together', fix: `Copy both again from dashboard.plaid.com → Build → Keys: the client_id, and the secret next to Sandbox (or Production). Check for a missing character or an extra space. ${SETTINGS}` },
   }
 }
 
