@@ -67,7 +67,7 @@ Read the guide's "If something goes wrong" table (https://github.com/ctrang-git/
 Start with Step 1: ask me whether I already have a Plaid account.
 ```
 
-**What it costs:** Vercel (runs the app) and Neon (stores its data) are free at personal scale. Plaid is free with practice banks; real banks are priced per connected bank by Plaid ([plaid.com/pricing](https://plaid.com/pricing)).
+**What it costs:** Vercel (runs the app) and Neon (stores its data) are free at personal scale. Plaid is free too: practice banks cost nothing, and Plaid's free allowance of real-bank connections (10) covers linking your own banks.
 
 ---
 
